@@ -1,0 +1,65 @@
+# Bringing in the date class from datetime to handle date operations
+from datetime import date as dt
+
+def find_age(birth_year, birth_month, birth_day):
+    """
+    Determines the current age in complete years from a given date of birth.
+    Uses Python's ability to treat booleans as integers to adjust the age
+    if today's date is before the person's birthday in the current year.
+    """
+    today = dt.today()
+    before_birthday = (today.month, today.day) < (birth_month, birth_day)
+    return today.year - birth_year - before_birthday
+
+def get_number_input(prompt_text, min_val, max_val):
+    """
+    Repeatedly asks the user for a number until they provide a valid
+    integer within the specified range.
+    """
+    while True:
+        try:
+            value = int(input(prompt_text))
+            if min_val <= value <= max_val:
+                return value
+            else:
+                print(f"❌ Please enter a number between {min_val} and {max_val}.")
+        except ValueError:
+            print("❌ Only whole numbers are allowed. Please try again.")
+
+def is_valid_date(year, month, day):
+    """
+    Returns True if year, month, day represent a valid date, else False.
+    """
+    try:
+        dt(year, month, day)
+        return True
+    except ValueError:
+        return False
+
+# Main program execution
+if __name__ == "__main__":
+    print("\n--- 🎯 Simple Age Finder 🎯 ---")
+
+    # Collect user's name
+    person_name = input("Please enter your name: ").strip().title()
+
+    print(f"\nHi {person_name}, let's calculate your age!")
+    print("Kindly provide your birth details below.")
+
+    current_year = dt.today().year
+
+    # Loop until a valid birth date is entered
+    while True:
+        year_input = get_number_input(f"   → Birth Year (1900-{current_year}): ", 1900, current_year)
+        month_input = get_number_input("   → Birth Month (1-12): ", 1, 12)
+        day_input = get_number_input("   → Birth Day (1-31): ", 1, 31)
+        if is_valid_date(year_input, month_input, day_input):
+            break
+        else:
+            print("❌ The entered date is not valid. Please try again.")
+
+    age_result = find_age(year_input, month_input, day_input)
+
+    print("\n" + "="*40)
+    print(f"🎉 {person_name}, you are {age_result} years young! 🎉")
+    print("="*40)
